@@ -1,0 +1,292 @@
+# GUIA DE PROGRESSÃO — DERROTAR O ENDER DRAGON
+# Cada etapa tem: ID | NOME | REQUISITO | DESCRIÇÃO
+# O bot lê este arquivo para determinar o próximo objetivo pendente.
+
+# ════════════════════════════════════════════════
+# FASE 1 — SOBREVIVÊNCIA INICIAL
+# ════════════════════════════════════════════════
+
+[1] conseguir_madeira
+DESCRICAO: Cortar pelo menos 10 blocos de qualquer madeira (oak, birch, spruce, etc.)
+CHECAR: log_count >= 10
+
+[2] fazer_tabuas
+DESCRICAO: Fabricar pelo menos 16 tábuas de madeira (planks)
+REQUER: 1
+CHECAR: planks_count >= 16
+
+[3] fazer_gravetos
+DESCRICAO: Fabricar pelo menos 8 gravetos (sticks)
+REQUER: 2
+CHECAR: stick_count >= 8
+
+[4] fazer_bancada
+DESCRICAO: Fabricar e colocar uma bancada de trabalho (crafting table)
+REQUER: 2
+CHECAR: has_crafting_table = true
+
+[5] fazer_picareta_madeira
+DESCRICAO: Fabricar picareta de madeira (wooden pickaxe)
+REQUER: 4
+CHECAR: has_wooden_pickaxe = true
+
+[6] conseguir_pedra
+DESCRICAO: Minerar pelo menos 20 blocos de pedra (cobblestone/stone)
+REQUER: 5
+CHECAR: cobblestone_count >= 20
+
+[7] fazer_picareta_pedra
+DESCRICAO: Fabricar picareta de pedra (stone pickaxe)
+REQUER: 6
+CHECAR: has_stone_pickaxe = true
+
+[8] fazer_espada_pedra
+DESCRICAO: Fabricar espada de pedra (stone sword)
+REQUER: 6
+CHECAR: has_stone_sword = true
+
+[9] fazer_pa_pedra
+DESCRICAO: Fabricar pá de pedra (stone shovel)
+REQUER: 6
+CHECAR: has_stone_shovel = true
+
+[10] fazer_machado_pedra
+DESCRICAO: Fabricar machado de pedra (stone axe)
+REQUER: 6
+CHECAR: has_stone_axe = true
+
+# ════════════════════════════════════════════════
+# FASE 2 — RECURSOS BÁSICOS
+# ════════════════════════════════════════════════
+
+[11] conseguir_carvao
+DESCRICAO: Coletar pelo menos 32 carvões (coal)
+REQUER: 7
+CHECAR: coal_count >= 32
+
+[12] fazer_tochas
+DESCRICAO: Fabricar pelo menos 16 tochas (torches)
+REQUER: 11
+CHECAR: torch_count >= 16
+
+[13] construir_abrigo
+DESCRICAO: Construir abrigo básico de pedra com porta (door)
+REQUER: 8,12
+CHECAR: has_shelter = true
+
+[14] conseguir_comida
+DESCRICAO: Obter pelo menos 16 unidades de comida (carne cozida, pão, etc.)
+REQUER: 8
+CHECAR: food_count >= 16
+
+[15] fazer_fornalha
+DESCRICAO: Fabricar e colocar uma fornalha (furnace)
+REQUER: 6
+CHECAR: has_furnace = true
+
+[16] cozinhar_comida
+DESCRICAO: Cozinhar pelo menos 10 comidas na fornalha
+REQUER: 15,14
+CHECAR: cooked_food_count >= 10
+
+# ════════════════════════════════════════════════
+# FASE 3 — FERRO
+# ════════════════════════════════════════════════
+
+[17] conseguir_ferro_bruto
+DESCRICAO: Minerar pelo menos 32 minérios de ferro (iron ore / raw iron)
+REQUER: 7,12
+CHECAR: iron_ore_count >= 32
+
+[18] fundir_ferro
+DESCRICAO: Fundir ferro na fornalha — obter pelo menos 32 iron ingots
+REQUER: 15,17
+CHECAR: iron_ingot_count >= 32
+
+[19] fazer_picareta_ferro
+DESCRICAO: Fabricar picareta de ferro (iron pickaxe)
+REQUER: 18
+CHECAR: has_iron_pickaxe = true
+
+[20] fazer_espada_ferro
+DESCRICAO: Fabricar espada de ferro (iron sword)
+REQUER: 18
+CHECAR: has_iron_sword = true
+
+[21] fazer_armadura_ferro
+DESCRICAO: Fabricar conjunto completo de armadura de ferro (capacete, peitoral, calças, botas)
+REQUER: 18
+CHECAR: iron_armor_complete = true
+
+[22] fazer_balde
+DESCRICAO: Fabricar 2 baldes de ferro (iron buckets) — para water bucket / lava bucket
+REQUER: 18
+CHECAR: bucket_count >= 2
+
+# ════════════════════════════════════════════════
+# FASE 4 — EXPLORAÇÃO E RECURSOS AVANÇADOS
+# ════════════════════════════════════════════════
+
+[23] explorar_cavernas
+DESCRICAO: Explorar cavernas em busca de ouro, redstone e diamantes
+REQUER: 19,21
+CHECAR: exploration_deep = true
+
+[24] conseguir_ouro
+DESCRICAO: Minerar pelo menos 8 minérios de ouro (gold ore)
+REQUER: 19
+CHECAR: gold_ore_count >= 8
+
+[25] conseguir_redstone
+DESCRICAO: Minerar pelo menos 20 minérios de redstone
+REQUER: 19
+CHECAR: redstone_count >= 20
+
+[26] conseguir_diamantes
+DESCRICAO: Minerar pelo menos 12 diamantes (diamond)
+REQUER: 19
+CHECAR: diamond_count >= 12
+
+[27] fazer_picareta_diamante
+DESCRICAO: Fabricar picareta de diamante (diamond pickaxe)
+REQUER: 26
+CHECAR: has_diamond_pickaxe = true
+
+[28] fazer_espada_diamante
+DESCRICAO: Fabricar espada de diamante (diamond sword)
+REQUER: 26
+CHECAR: has_diamond_sword = true
+
+[29] fazer_armadura_diamante
+DESCRICAO: Fabricar conjunto completo de armadura de diamante
+REQUER: 26
+CHECAR: diamond_armor_complete = true
+
+# ════════════════════════════════════════════════
+# FASE 5 — OBSIDIANA E PORTAL DO NETHER
+# ════════════════════════════════════════════════
+
+[30] encontrar_lava
+DESCRICAO: Encontrar pool de lava (lava lake ou lava em caverna)
+REQUER: 27
+CHECAR: lava_found = true
+
+[31] conseguir_obsidiana
+DESCRICAO: Coletar pelo menos 14 blocos de obsidiana (usar water bucket + lava)
+REQUER: 22,27,30
+CHECAR: obsidian_count >= 14
+
+[32] construir_portal_nether
+DESCRICAO: Construir frame de portal do Nether (10 obsidiana mínimo: 4x5 frame)
+REQUER: 31
+CHECAR: nether_portal_built = true
+
+[33] acender_portal_nether
+DESCRICAO: Acender o portal com flint and steel
+REQUER: 32
+CHECAR: nether_portal_lit = true
+
+# ════════════════════════════════════════════════
+# FASE 6 — NETHER
+# ════════════════════════════════════════════════
+
+[34] entrar_no_nether
+DESCRICAO: Entrar no Nether através do portal
+REQUER: 33
+CHECAR: has_entered_nether = true
+
+[35] explorar_nether
+DESCRICAO: Explorar o Nether e mapear a área ao redor
+REQUER: 34
+CHECAR: nether_explored = true
+
+[36] encontrar_nether_fortress
+DESCRICAO: Localizar uma Nether Fortress
+REQUER: 35
+CHECAR: nether_fortress_found = true
+
+[37] derrotar_blazes
+DESCRICAO: Matar pelo menos 10 Blazes em um Blaze Spawner
+REQUER: 28,36
+CHECAR: blaze_kills >= 10
+
+[38] coletar_blaze_rods
+DESCRICAO: Coletar pelo menos 7 Blaze Rods
+REQUER: 37
+CHECAR: blaze_rod_count >= 7
+
+[39] fazer_blaze_powder
+DESCRICAO: Fabricar Blaze Powder a partir de Blaze Rods (mínimo 14 blaze powder)
+REQUER: 38
+CHECAR: blaze_powder_count >= 14
+
+[40] sair_do_nether
+DESCRICAO: Retornar ao Overworld pelo portal
+REQUER: 39
+CHECAR: returned_from_nether = true
+
+# ════════════════════════════════════════════════
+# FASE 7 — ENDER PEARLS
+# ════════════════════════════════════════════════
+
+[41] conseguir_ender_pearls
+DESCRICAO: Coletar pelo menos 12 Ender Pearls matando Endermen (noite ou bioma específico)
+REQUER: 28
+CHECAR: ender_pearl_count >= 12
+
+[42] fazer_eyes_of_ender
+DESCRICAO: Fabricar pelo menos 12 Eyes of Ender (blaze powder + ender pearl)
+REQUER: 39,41
+CHECAR: eye_of_ender_count >= 12
+
+# ════════════════════════════════════════════════
+# FASE 8 — STRONGHOLD E END PORTAL
+# ════════════════════════════════════════════════
+
+[43] usar_eye_of_ender
+DESCRICAO: Jogar Eye of Ender ao ar para rastrear o Stronghold
+REQUER: 42
+CHECAR: stronghold_tracking = true
+
+[44] encontrar_stronghold
+DESCRICAO: Localizar e entrar no Stronghold seguindo os Eyes of Ender
+REQUER: 43
+CHECAR: stronghold_found = true
+
+[45] encontrar_end_portal
+DESCRICAO: Navegar pelo Stronghold até encontrar a sala do End Portal
+REQUER: 44
+CHECAR: end_portal_room_found = true
+
+[46] ativar_end_portal
+DESCRICAO: Colocar Eyes of Ender nos 12 frames do End Portal para ativá-lo
+REQUER: 42,45
+CHECAR: end_portal_activated = true
+
+# ════════════════════════════════════════════════
+# FASE 9 — THE END E ENDER DRAGON
+# ════════════════════════════════════════════════
+
+[47] preparar_para_o_end
+DESCRICAO: Verificar equipamentos: espada de diamante, arco, armadura completa, comida, blocos
+REQUER: 29,28,46
+CHECAR: end_ready = true
+
+[48] entrar_no_end
+DESCRICAO: Entrar no End pelo portal ativado
+REQUER: 47
+CHECAR: has_entered_end = true
+
+[49] destruir_end_crystals
+DESCRICAO: Destruir todos os End Crystals no topo das obsidian pillars (usar arco ou blocos para subir)
+REQUER: 48
+CHECAR: end_crystals_destroyed = true
+
+[50] derrotar_ender_dragon
+DESCRICAO: OBJETIVO FINAL — Derrotar o Ender Dragon atacando quando ele pousar no portal ou em voo
+REQUER: 49
+CHECAR: ender_dragon_defeated = true
+
+# ════════════════════════════════════════════════
+# FIM DO GUIA
+# ════════════════════════════════════════════════
